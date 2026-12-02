@@ -8,8 +8,8 @@ Documentation of a home lab used for learning Linux administration, networking a
 
 - **Hypervisor:** Proxmox VE, 32 GB RAM
 - **Firewall / router:** OPNsense as a VM, Intel NIC passed through (PCI passthrough)
-- **Switching:** TP-Link T1600G-28TS + a second switch (TODO: model and role)
-- **Wi-Fi:** access point that tags all client traffic into VLANs
+- **Switching:** TP-Link T1600G-28TS + a PoE switch (MODEL)
+- **Wi-Fi:** TP-Link EAP610, tags all client traffic into VLANs
 - **Lab:** FortiGate (TODO: describe its role)
 - **Admin authentication:** YubiKey 5C NFC (hardware-backed SSH key)
 - **Preferred server OS:** Debian
