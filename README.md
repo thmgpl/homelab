@@ -76,14 +76,15 @@ flowchart LR
 ## Lessons learned
 
 - **PCI passthrough vs. snapshots:** with the NIC passed through to the OPNsense VM, Proxmox snapshots of that VM don't work. TODO: how the router config is backed up instead.
-- TODO: add an entry every time something breaks and gets fixed.
+- **Late patching:** a critical, actively exploited PHP bug sat unpatched on the firewall for about a week. Nothing happened, but it was a wake-up call. More in [02](docs/02-break-in-check.md).
 
 ## Write-ups
 
 Planned case studies, one per week:
 
 - [ ] OPNsense on Proxmox with NIC passthrough
-- [ ] VLAN segmentation and inter-VLAN firewall rules
+- [ ] What I found when I reviewed my firewall rules
+- [ ] Troubleshooting TV streaming that keeps freezing (in progress)
 - [x] Hardening admin access: YubiKey-backed SSH, GUI bound to admin networks
 - [ ] Wazuh SIEM in a dedicated security VLAN
 - [ ] Suricata IDS/IPS
