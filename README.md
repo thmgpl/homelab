@@ -78,6 +78,11 @@ flowchart LR
 - **PCI passthrough vs. snapshots:** with the NIC passed through to the OPNsense VM, Proxmox snapshots of that VM don't work. TODO: how the router config is backed up instead.
 - **Late patching:** a critical, actively exploited PHP bug sat unpatched on the firewall for about a week. Nothing happened, but it was a wake-up call. More in [02](docs/02-break-in-check.md).
 
+## Roadmap
+
+- [Moving OPNsense to its own hardware](docs/plans/opnsense-dedicated-hardware.md) (planned)
+- [Automatic backups of the OPNsense config](docs/plans/config-backups.md) (planned)
+
 ## Write-ups
 
 Planned case studies, one per week:
