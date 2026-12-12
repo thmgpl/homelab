@@ -59,7 +59,7 @@ flowchart LR
 - **Segmentation:** nine networks split by role and trust level. Day-to-day management happens from the ADMIN VLAN, which holds just two devices.
 - **SIEM:** Wazuh in its own SECURITY VLAN (*in progress*).
 - **IDS/IPS:** Suricata (*in progress*).
-- **Remote access:** a collaborator connects over WireGuard to reach the DEV VLAN. TODO: document the rules that limit this access.
+- **Remote access:** a collaborator connects over WireGuard. His peer can reach only one host in the DEV VLAN, over TCP, on the dev service ports. Everything else from him is blocked by default.
 
 ## Services
 
