@@ -32,7 +32,21 @@ Every network has its own /24 subnet.
 | 23 | SECURITY | Wazuh SIEM server |
 | 85 | DEV | Self-hosted dev services on Docker (Forgejo) |
 
-TODO: summary of inter-VLAN firewall rules.
+Firewall policy (anything not listed is blocked):
+
+| From | Allowed |
+|------|---------|
+| ADMIN | Everything |
+| HOME | Internet, DNS on the router, the Home Assistant web UI, selected cameras in IOT |
+| CORE | Internet, DNS on the router, the IOT VLAN (Home Assistant and Frigate talk to devices and cameras) |
+| IOT, DMZ, GUEST | Internet and DNS on the router only |
+| DEV | Internet and DNS on the router only |
+| SECURITY | Nothing yet (the VLAN is empty) |
+| LAN | Still the default allow rule, tightening it is planned |
+| WireGuard | Admin peer: everything. Collaborator: one DEV host, dev service ports only |
+| Internet (WAN) | WireGuard, and one port forward to the Minecraft server in the DMZ |
+
+Planned: no internet for the whole IOT VLAN, and explicit blocks on access to the router itself from every VLAN except ADMIN.
 
 Simplified logical view:
 
