@@ -91,6 +91,7 @@ flowchart LR
 
 - **PCI passthrough vs. snapshots:** with the NIC passed through to the OPNsense VM, Proxmox snapshots of that VM don't work. Plan: [automatic config backups](docs/plans/config-backups.md).
 - **Late patching:** a critical, actively exploited PHP bug sat unpatched on the firewall for about a week. Nothing happened, but it was a wake-up call. More in [02](docs/02-break-in-check.md).
+- - **Rule order:** a floating failover rule matched before all my VLAN rules, so the per-VLAN internet rules were never used and nothing could be cut off from the internet. I found it while reviewing my own rules. The fix (gateway switching instead of the floating rule) is planned.
 
 ## Roadmap
 
