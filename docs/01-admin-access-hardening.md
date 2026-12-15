@@ -45,6 +45,7 @@ System → Settings → Administration → Secure Shell:
 
 ## If I lose the YubiKey
 
+If the GUI is unreachable too, the last way in is the VM console in Proxmox. OPNsense runs as a VM there, so I get a local console without SSH or the network.
 The web GUI still uses a normal login and is reachable only from the LAN and the ADMIN VLAN. From there I can turn password login back on for a moment, or add a new key.
 
 ## What went wrong
@@ -57,4 +58,3 @@ The setup itself worked on the first try. The real mistake happened earlier: I i
 - Require a PIN on the key as well as a touch (`ssh-keygen -O verify-required`)
 - Use a separate admin user instead of root, then turn off root login
 - Get notified about new OPNsense updates
-- Write down the Proxmox console as the last-resort way in, since OPNsense runs as a VM
