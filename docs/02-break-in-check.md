@@ -26,9 +26,27 @@ So the GUI was not reachable from the internet. The bigger risk was inside the n
 6. Recently changed files
 7. Web GUI logs, looking for requests from public IPs
 
+Commands I used in the shell:
+
+```
+awk -F: '$3==0' /etc/passwd              # accounts with root rights
+cat /root/.ssh/authorized_keys            # SSH keys
+cat /etc/crontab; ls -la /var/cron/tabs/  # cron jobs
+ps -axwwo pid,ppid,user,etime,command     # shells started by php-cgi or lighttpd
+sockstat -46l; sockstat -46c              # listening ports, active connections
+find /usr/local/www -type f -newermt <first attack day> -ls
+```
+
 ## What I found
 
-Everything was clean. The only thing that looked odd at first was a group of files with new timestamps. They matched an update I had run myself a few days before.
+Everything was clean:
+
+- **Config history:** the last change was from before the first known attacks, and every change came from the ADMIN VLAN. Any change made through the GUI or the API leaves an entry here, so this was the strongest evidence.
+- **Users and access:** only `root`, and only one WireGuard peer, my own phone.
+- **WAN:** only the WireGuard port and the Minecraft port forward to the DMZ. The GUI was never reachable from the internet.
+- **Logins:** all from my own devices.
+
+The only thing that looked odd at first was a group of files with new timestamps. They matched an update I had run myself a few days before.
 
 ## If something had turned up
 
