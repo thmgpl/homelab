@@ -59,7 +59,7 @@ The update itself took a few minutes. The problem was the delay: a critical, act
 ## What changed afterwards
 
 - SSH only with a YubiKey, GUI only on the LAN and ADMIN VLAN: [01 – Hardening admin access](01-admin-access-hardening.md)
-- A review of the firewall rules (next write-up)
+- A review of my firewall rules. It found a floating rule that skipped all my VLAN rules. The fix is planned.
 
 ## Next steps
 
