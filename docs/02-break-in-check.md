@@ -64,4 +64,4 @@ The update itself took a few minutes. The problem was the delay: a critical, act
 ## Next steps
 
 - Get notified about OPNsense security updates instead of finding out by accident
-- Keep regular config backups, so there is always a known-good copy to restore
+- Keep regular config backups, so there is always a known-good copy to restore: [plan](plans/config-backups.md)
