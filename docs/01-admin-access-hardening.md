@@ -50,7 +50,11 @@ The web GUI still uses a normal login and is reachable only from the LAN and the
 
 ## What went wrong
 
-The setup itself worked on the first try. The real mistake happened earlier: I installed the security fix about a week late. Nothing came of it this time, but updates on the firewall need a routine, not "when I remember". 
+**I patched too late.** The key login worked on the first try. The real mistake happened earlier: I installed the security fix about a week late. Nothing came of it this time, but updates on the firewall need a routine, not "when I remember".
+
+**This page was wrong for six weeks.** It said SSH listened only on the ADMIN VLAN. On 26 December I checked the firewall again and SSH was answering on the LAN too. The config history showed it had been like that since the first evening: I had selected both interfaces. On my screenshot I had covered the word "LAN" together with the VLAN number, so the picture hid the mistake.
+
+Password login was already off, so getting in still needed the YubiKey. I removed the LAN and tested it from my PC: the SSH port on the LAN address no longer answers, and on the ADMIN address it does. The screenshot above is the new one.
 
 ## Next steps
 
